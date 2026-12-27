@@ -3,7 +3,7 @@ data_dir: data/processed
 label_dir: outputs/gurobi
 label_path: outputs/gurobi/solver_labels.npz
 output_dir: runs
-initial_checkpoint: models/initial_checkpoint.pt
+initial_checkpoint: null
 best_checkpoint_metric: wind_mae
 carbon_condition_value: 120.0
 solar_calibration_fit_train_val: true

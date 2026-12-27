@@ -13,4 +13,4 @@ This folder contains the 118-bus system dataset and its Gurobi-derived labels. I
 
 ## Gurobi labels
 
-`outputs/gurobi/solver_labels.npz` contains the Gurobi schedules used as labels: generator commitment, generator power, wind utilization and PV utilization. Solver summaries and timing metadata are also included. Regenerating these labels requires Gurobi and a valid license; no solver code is included in this folder.
+`outputs/gurobi/` contains the Gurobi schedules used as labels (generator commitment, generator power, wind utilization and PV utilization), daily solver summaries, sample solve times and run metadata. Regenerating these labels requires Gurobi and a valid license; no solver code is included in this folder.
