@@ -1,0 +1,64 @@
+{
+  "case": "IEEE-118, 365 days, 20-minute intervals",
+  "nodes": 118,
+  "branches": 186,
+  "generators": 54,
+  "ptdf_shape_lines_by_buses": [
+    186,
+    118
+  ],
+  "days": 365,
+  "slots_per_day": 72,
+  "recommended_split_days": [
+    255,
+    55,
+    55
+  ],
+  "source_load": "all_busloads_144.csv, bus-major 118x144x365, 10-minute MW",
+  "load_conversion": "adjacent 10-minute MW values averaged; daily energy preserved",
+  "wind_sites": 18,
+  "wind_source_profile_count": 17,
+  "wind_source_active_buses": 5,
+  "solar_sites": 18,
+  "solar_source_profile_count": 75,
+  "solar_source_active_buses": 14,
+  "renewable_source_files": [
+    "wind_production.csv",
+    "solar_production.csv"
+  ],
+  "renewable_conversion": "adjacent 10-minute MW averages; wind source-bus aggregates split into 18 records; PV source profiles split/relocated to exactly 18 distinct buses and scaled to 0.64 of source available power; system totals preserved after scaling",
+  "solar_location_assumption": "retain all 14 source PV buses; split four largest bus profiles equally and place the second halves at four highest-Pd buses without source PV",
+  "solar_station_bus_count": 18,
+  "renewables_are_available_power_upper_bounds": true,
+  "wind_scale": 1.0,
+  "solar_scale": 0.64,
+  "emission_factors_tco2_per_mwh_by_source_Carbon": {
+    "0.8": 22,
+    "1.0": 20,
+    "1.2": 12
+  },
+  "carbon_tiers_cny_per_tco2": [
+    30.0,
+    60.0,
+    120.0
+  ],
+  "free_allocation_tco2_per_mwh_load": 0.6,
+  "fuel_cost": "source a,b,c,FuelCost retained; use FuelCost*(a*P^2+b*P+c)*1/3 hour",
+  "startup_cost": "study-set baseline: 100 CNY/MW of generator Pmax",
+  "shutdown_cost": "study-set baseline: 20 CNY/MW of generator Pmax",
+  "bus_dynamic_load_sum_matches_total_at_each_slot": true,
+  "renewable_site_sums_match_system_available_at_each_slot": true,
+  "unknown_bus_fields": [
+    "Qd",
+    "baseKV",
+    "zone",
+    "Vmax",
+    "Vmin"
+  ],
+  "unknown_bus_fields_policy": "NA; not fabricated",
+  "mean_dynamic_load_mw": 3381.001670113401,
+  "mean_wind_available_mw": 145.08257730456975,
+  "mean_solar_available_mw": 561.1899734858035,
+  "source_files_read_only": true,
+  "output_directory": "E:\\118"
+}

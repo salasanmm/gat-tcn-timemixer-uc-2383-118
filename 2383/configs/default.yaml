@@ -1,0 +1,44 @@
+seed: 42
+data_dir: data/processed
+label_dir: outputs/gurobi
+label_path: outputs/gurobi/solver_labels.npz
+output_dir: runs
+initial_checkpoint: models/initial_checkpoint.pt
+best_checkpoint_metric: wind_mae
+carbon_condition_value: 120.0
+solar_calibration_fit_train_val: true
+preserve_renewable_predictions:
+  wind: true
+  solar: true
+postprocess_weight_multipliers:
+  power: 5.0
+  wind: 20.0
+  solar: 5.0
+model:
+  hidden_dim: 64
+  gat_layers: 2
+  gat_heads: 4
+  tcn_window: 24
+  tcn_channels: 64
+  temporal_scales: [1, 2, 4]
+  long_backbone: timemixer
+  dropout: 0.10
+  nodal_inputs: true
+training:
+  epochs: 40
+  batch_size: 4
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  patience: 10
+  commitment_threshold: 0.5
+  train_days: [0, 254]
+  val_days: [255, 309]
+  test_days: [310, 364]
+  num_workers: 0
+loss:
+  status_bce: 1.0
+  power_huber: 1.0
+  wind_huber: 2.0
+  solar_huber: 1.0
+  balance: 1.0
+  ramp: 0.10

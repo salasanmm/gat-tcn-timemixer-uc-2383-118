@@ -1,0 +1,21 @@
+{
+  "nodes": 2383,
+  "branches": 2896,
+  "generators": 327,
+  "ptdf_shape_no_header": [
+    2896,
+    2383
+  ],
+  "days": 365,
+  "slots_per_day": 72,
+  "load_resampling": "10-minute interval-average of adjacent pairs",
+  "renewable_resampling": "15-minute interval-average powers overlap-weighted into 20-minute bins",
+  "renewable_labels_removed": [
+    "wind_used_mw",
+    "wind_curtailed_mw",
+    "solar_used_mw",
+    "solar_curtailed_mw"
+  ],
+  "wind_available_min_mw": 56.23531597701367,
+  "solar_available_min_mw": 0.0
+}

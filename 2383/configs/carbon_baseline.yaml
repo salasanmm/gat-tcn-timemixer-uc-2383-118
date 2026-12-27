@@ -1,0 +1,13 @@
+# One fixed research baseline. These are explicit assumptions, not unit-level
+# measurements or live carbon-market quotes.
+emission_factor_tco2_per_mwh_e: 0.90
+
+# Convex daily block tariff above the free allocation.
+# Band widths are per MWh of daily load energy. null means unlimited.
+free_allocation_tco2_per_mwh_load: 0.60
+carbon_price_bands:
+  - {width_tco2_per_mwh_load: 0.10, price_cny_per_tco2: 30.0}
+  - {width_tco2_per_mwh_load: 0.10, price_cny_per_tco2: 60.0}
+  - {width_tco2_per_mwh_load: null, price_cny_per_tco2: 120.0}
+
+time_step_hours: 0.3333333333333333

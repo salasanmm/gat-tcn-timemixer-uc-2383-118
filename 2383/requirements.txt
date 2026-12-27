@@ -1,0 +1,7 @@
+torch>=2.2
+pandas>=2.0
+numpy>=1.24
+pyyaml>=6.0
+scikit-learn>=1.3
+# Install gurobipy in the selected PyCharm interpreter and make sure a valid
+# Gurobi license is available before running run_gurobi.py.
